@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family:'Fredoka One', cursive;
+      background: linear-gradient(135deg, #ff8a00, #e52e71, #111);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      padding: 60px 20px 40px;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    /* ปุ่มย้อนกลับ */
+    .back-btn {
+      position:absolute;
+      top:20px; left:20px;
+      font-size:2.5rem;
+      text-decoration:none;
+      color:#fff;
+      background:rgba(0,0,0,0.4);
+      padding:10px;
+      border-radius:50%;
+      box-shadow:0 0 15px rgba(255,255,255,0.6);
+      transition: transform 0.3s;
+    }
+    .back-btn:hover {
+      transform:scale(1.2) rotate(-10deg);
+    }
+
+    /* Title */
+    h1 {
+      font-size:3.5rem;
+      margin-bottom:50px;
+      text-shadow:0 0 15px rgba(255,255,255,0.9), 0 0 30px #ffefba;
+      animation: glow 3s ease-in-out infinite alternate, floatText 5s ease-in-out infinite;
+    }
+    @keyframes glow {
+      from { text-shadow:0 0 10px #fff, 0 0 20px #ff7b00; }
+      to   { text-shadow:0 0 20px #ffefba, 0 0 40px #ff2e2e; }
+    }
+    @keyframes floatText {
+      0%,100% { transform:translateY(0); }
+      50%     { transform:translateY(-10px); }
+    }
+
+    /* Grid วงกลม */
+    .circle-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap:50px;
+      width:100%;
+      max-width:1100px;
+    }
+
+    .circle {
+      width:180px; height:180px;
+      border-radius:50%;
+      background:#fff;
+      display:flex; justify-content:center; align-items:center;
+      overflow:hidden;
+      box-shadow:0 8px 25px rgba(0,0,0,0.4);
+      cursor:pointer;
+      opacity:0;
+      transform:translateY(50px);
+      animation: fadeUp 1s forwards, floatCircle 6s ease-in-out infinite;
+    }
+    .circle img {
+      width:100%; height:100%;
+      object-fit:cover;
+    }
+
+    /* ให้แต่ละวงมี delay */
+    .circle:nth-child(1) { animation-delay:0.2s, 0.2s; }
+    .circle:nth-child(2) { animation-delay:0.4s, 0.4s; }
+    .circle:nth-child(3) { animation-delay:0.6s, 0.6s; }
+    .circle:nth-child(4) { animation-delay:0.8s, 0.8s; }
+    .circle:nth-child(5) { animation-delay:1s, 1s; }
+    .circle:nth-child(6) { animation-delay:1.2s, 1.2s; }
+    .circle:nth-child(7) { animation-delay:1.4s, 1.4s; }
+
+    /* Animations */
+    @keyframes fadeUp {
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes floatCircle {
+      0%,100% { transform:translateY(0); }
+      50%     { transform:translateY(-15px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- ปุ่มย้อนกลับ -->
+  <a href="index.html" class="back-btn">🏡</a>
+
+  <!-- Title (คุณสามารถเปลี่ยนข้อความได้เอง) -->
+  <h1>Tourist trip</h1>
+
+  <!-- วงกลม 7 รูป -->
+  <div class="circle-grid">
+    <div class="circle"><img src="your1.jpg" alt="ประเภท 1"></div>
+    <div class="circle"><img src="your2.jpg" alt="ประเภท 2"></div>
+    <div class="circle"><img src="your3.jpg" alt="ประเภท 3"></div>
+    <div class="circle"><img src="your4.jpg" alt="ประเภท 4"></div>
+    <div class="circle"><img src="your5.jpg" alt="ประเภท 5"></div>
+    <div class="circle"><img src="your6.jpg" alt="ประเภท 6"></div>
+    <div class="circle"><img src="your7.jpg" alt="ประเภท 7"></div>
+  </div>
+</body>
+</html>

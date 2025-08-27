@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splash Hochin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body,html {height:100%; overflow:hidden; font-family:'Fredoka One', cursive;}
+    
+    /* พื้นหลัง Gradient Orange -> Red -> Black */
+    .splash {
+      width:100%; height:100%;
+      background: linear-gradient(135deg, #ff7e00, #ff0000, #000000);
+      background-size: 300% 300%;
+      animation: gradientMove 8s infinite alternate;
+      display:flex; justify-content:center; align-items:center;
+      flex-direction:column; color:#fff; text-align:center;
+      position:relative;
+      transition: all 1s ease;
+    }
+    @keyframes gradientMove {
+      0%{background-position:0% 50%;}
+      100%{background-position:100% 50%;}
+    }
+
+    /* Title Hochin */
+    .title {
+      font-size:5rem;
+      color:#fff;
+      text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,100,0,1);
+      margin-bottom:2rem;
+      animation: wiggle 3s infinite ease-in-out;
+    }
+    @keyframes wiggle {
+      0%,100% {transform: rotate(0deg);}
+      25% {transform: rotate(2deg);}
+      50% {transform: rotate(-2deg);}
+      75% {transform: rotate(2deg);}
+    }
+
+    /* ปุ่ม Start */
+    .btn-start {
+      padding: 14px 40px;
+      background: linear-gradient(90deg, #ffdd00, #ff6a00);
+      color:#fff;
+      font-size:1.3rem;
+      border:none;
+      border-radius:50px;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,0.3);
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-start:hover {
+      transform: scale(1.1);
+      box-shadow:0 0 30px rgba(255,150,0,0.8);
+    }
+
+    /* อิโมจิ Summer */
+    .decor {
+      position:absolute;
+      font-size:2.5rem;
+      opacity:0.9;
+      animation: float 6s infinite ease-in-out;
+    }
+    .sun { top:8%; left:12%; animation-delay:0s;}
+    .wave { bottom:15%; right:15%; animation-delay:1s;}
+    .ice { top:25%; right:10%; animation-delay:2s;}
+    .tree { bottom:10%; left:8%; animation-delay:3s;}
+    .beach { top:15%; right:20%; animation-delay:1.5s;}
+    .surf { bottom:20%; left:25%; animation-delay:2.5s;}
+    .melon { top:35%; left:20%; animation-delay:3.5s;}
+    .flower { bottom:25%; right:25%; animation-delay:4s;}
+    @keyframes float {
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-15px);}
+    }
+
+    /* เอฟเฟกต์ตอนกด Start */
+    .splash.fade-out {
+      opacity:0;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <!-- อิโมจิ Summer -->
+    <div class="decor sun">☀️</div>
+    <div class="decor wave">🌊</div>
+    <div class="decor ice">🍹</div>
+    <div class="decor tree">🌴</div>
+    <div class="decor beach">🏖️</div>
+    <div class="decor surf">🏄‍♂️</div>
+    <div class="decor melon">🍉</div>
+    <div class="decor flower">🌺</div>
+    
+    <!-- Title -->
+    <h1 class="title">Hochin</h1>
+    
+    <!-- ปุ่ม Start -->
+    <button class="btn-start" onclick="startSite()">Start</button>
+  </div>
+
+  <script>
+    function startSite(){
+      let splash = document.getElementById("splash");
+      splash.classList.add("fade-out");
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1000); // รอให้ fade-out เสร็จแล้วค่อยเปลี่ยนหน้า
+    }
+  </script>
+</body>
+</html>
